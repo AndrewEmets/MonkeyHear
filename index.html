@@ -148,6 +148,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       --black-key: #222833;
       --black-label: #afbad0;
     }
+    [data-theme="carbon"] {
+      --bg: #26292d; --surface: #1e2023; --text: #eee9dc; --sub: #adb0b4; --dim: #62666b;
+      --accent: #f6ca6a; --on-accent: #27201a; --error: #f59794;
+      --white-key: #595d62; --white-label: #f3ecdf; --black-key: #181a1c; --black-label: #b7bac0;
+    }
+    [data-theme="dracula"] {
+      --bg: #282a36; --surface: #21222c; --text: #f8f8f2; --sub: #acacd0; --dim: #626587;
+      --accent: #ff79c6; --on-accent: #302035; --error: #ff9191;
+      --white-key: #555a78; --white-label: #f8f8f2; --black-key: #1b1c27; --black-label: #c2c2df;
+    }
+    [data-theme="gruvbox-dark"] {
+      --bg: #282828; --surface: #1d2021; --text: #ebdbb2; --sub: #bdae93; --dim: #665c54;
+      --accent: #fabd2f; --on-accent: #28231a; --error: #fb8c75;
+      --white-key: #665c54; --white-label: #fbf1c7; --black-key: #181817; --black-label: #c6b498;
+    }
+    [data-theme="rose-pine-dawn"] {
+      color-scheme: light;
+      --bg: #faf4ed; --surface: #eee6de; --text: #403d52; --sub: #6e6478; --dim: #aca1ac;
+      --accent: #986175; --on-accent: #fff6fa; --error: #a6274e;
+      --white-key: #e5d8d5; --white-label: #403d52; --black-key: #514c64; --black-label: #faf4ed;
+    }
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html { font-size: clamp(16px, min(.95vw, 1.6vh), 26px); scrollbar-color: var(--dim) transparent; scrollbar-width: thin; }
@@ -177,13 +198,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .length-list { flex-shrink: 0; padding-left: .45rem; margin-left: .42rem; border-left: .2rem solid var(--bg); }
     .toolbar button { min-height: 1.8rem; padding: .15rem .5rem; white-space: nowrap; }
     .toolbar button .icon { margin-right: .28em; }
-    .toolbar button:hover, .configuration select:hover { color: var(--text); }
+    .toolbar button:hover, .option-trigger:hover { color: var(--text); }
     .toolbar button[aria-pressed="true"] { color: var(--accent); }
     .configuration { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .2rem; min-height: 2rem; padding: 0 .3rem; color: var(--sub); font-size: .83rem; }
-    .configuration label { display: flex; align-items: center; }
-    .configuration label + label::before { content: '·'; margin-right: .25rem; color: var(--dim); }
-    .configuration select { appearance: none; field-sizing: content; max-width: min(100%, 14rem); border: 0; border-radius: .35rem; padding: .27rem .28rem .29rem; background: transparent; cursor: pointer; text-align: center; text-transform: lowercase; }
-    .configuration select option { color: var(--text); background: var(--surface); }
+    .configuration > span { display: flex; align-items: center; }
+    .configuration > span + span::before { content: '·'; margin-right: .25rem; color: var(--dim); }
+    .option-trigger { display: inline-flex; align-items: center; gap: .4em; padding: .32rem .3rem; color: var(--sub); text-transform: lowercase; }
+    .option-trigger[aria-expanded="true"] { color: var(--accent); }
+    .option-menu { position: fixed; z-index: 5; min-width: 9.5rem; width: max-content; max-width: calc(100vw - 1rem); max-height: min(20rem, calc(100dvh - 1rem)); overflow: auto; overscroll-behavior: contain; padding: .32rem; border-radius: .45rem; background: var(--surface); box-shadow: 0 .45rem 1.5rem #0006; }
+    .option-menu button { display: flex; align-items: center; gap: .55rem; width: 100%; min-height: 2.1rem; padding: .3rem .55rem; text-align: left; text-transform: lowercase; font-size: .82rem; }
+    .option-menu button:hover, .option-menu button:focus-visible { background: var(--bg); color: var(--text); outline-offset: -2px; }
+    .option-menu button[aria-checked="true"] { color: var(--accent); }
+    .option-menu button[aria-checked="false"] .icon { visibility: hidden; }
     .drill { display: grid; grid-template-areas: 'prompt' 'answers' 'actions' 'piano' 'tools'; justify-items: center; width: 100%; }
     .prompt { grid-area: prompt; display: grid; justify-items: center; align-content: start; gap: .65rem; width: 100%; }
     .prompt h2 { font-size: 1rem; font-weight: 400; color: var(--sub); text-align: center; text-transform: lowercase; }
@@ -230,8 +256,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .piano-key.white { flex: 1 1 0; background: var(--white-key); color: var(--white-label); }
     .piano-key.black { position: absolute; top: 0; left: var(--left); transform: translateX(-50%); width: calc(100% / var(--whites) * .62); height: 63%; background: var(--black-key); color: var(--black-label); }
     .piano-key:focus-visible { z-index: 1; outline-offset: -2px; }
-    .piano-key[aria-disabled="true"] { opacity: .55; }
-    .piano-key[data-played="true"], .piano-key[data-result="right"] { background: var(--accent); color: var(--on-accent); }
+    .piano[data-muted="true"] { opacity: .66; }
+    .piano:not([data-muted="true"]) .piano-key[aria-disabled="true"] span { opacity: .45; }
+    .piano-key[data-played="true"], .piano-key[data-held="true"], .piano-key[data-result="right"] { background: var(--accent); color: var(--on-accent); }
     .piano-key[data-result="wrong"] { box-shadow: inset 0 -3px var(--error); }
     .piano-wrap[data-labels="false"] .piano-key span { visibility: hidden; }
     .piano-control { display: flex; justify-content: center; align-items: center; gap: .45rem; min-height: 2.25rem; color: var(--sub); font-size: .76rem; }
@@ -253,6 +280,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     th { color: var(--sub); font-weight: 500; }
     .table-wrap { overflow-x: auto; }
     .empty-progress { color: var(--sub); font-size: .85rem; }
+    .stats-chart { min-width: 0; margin-top: .8rem; }
+    .chart-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .2rem .65rem; }
+    .chart-heading h2 { color: var(--sub); font-size: 1.15rem; font-weight: 400; }
+    .chart-heading .option-trigger { font-size: .8rem; }
+    .chart { min-width: 0; color: var(--sub); }
+    .chart svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+    .chart svg text { font: 11px var(--font); fill: var(--sub); }
+    .chart-grid { stroke: var(--dim); opacity: .48; }
+    .chart-round { fill: none; stroke: var(--accent); stroke-width: 2.1; stroke-linejoin: round; }
+    .chart-average { fill: none; stroke: var(--sub); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .chart-dot { fill: var(--accent); }
+    .chart-bar { fill: var(--accent); opacity: .68; }
+    .chart-guide { stroke: var(--sub); stroke-dasharray: 3 4; opacity: .65; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: .75rem; margin: .35rem 0; font-size: .72rem; color: var(--sub); }
+    .chart-legend span::before { display: inline-block; width: 1rem; margin-right: .38rem; border-top: 2px solid var(--accent); content: ''; vertical-align: .23em; }
+    .chart-legend span + span::before { border-top: 2px dashed var(--sub); }
+    .chart-detail { min-height: 1.5rem; padding: .15rem 0; color: var(--sub); font-size: .75rem; }
+    .chart-empty { padding: .8rem 0; }
     .settings { display: grid; gap: 1.15rem; }
     .search-field { display: flex; align-items: center; gap: .5rem; padding: .6rem .9rem; border-radius: .45rem; background: var(--surface); color: var(--sub); }
     .search-field input { width: 100%; min-width: 0; padding: .05rem; border: 0; outline: none; background: transparent; color: var(--text); }
@@ -262,8 +307,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .settings-nav button { flex: 1; min-height: 2.1rem; background: var(--surface); font-size: .85rem; }
     .settings-nav button:hover { color: var(--accent); }
     .settings-group { scroll-margin-top: 1rem; }
-    .settings-group h2 { display: flex; align-items: center; gap: .55rem; margin: .8rem 0 1.1rem; color: var(--sub); font-size: 1.6rem; font-weight: 400; }
-    .settings-group h2 .icon { font-size: 1.25rem; }
+    .settings-group summary { list-style: none; display: flex; align-items: center; gap: .55rem; width: fit-content; margin: .8rem 0 1.1rem; color: var(--sub); font-size: 1.6rem; cursor: pointer; }
+    .settings-group summary::-webkit-details-marker { display: none; }
+    .settings-group summary:hover { color: var(--text); }
+    .settings-group summary .icon { font-size: 1.25rem; }
+    .settings-group summary .disclosure { font-size: .85rem; transform: rotate(-90deg); }
+    .settings-group[open] summary .disclosure { transform: none; }
     .setting-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, 1fr); align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
     .setting-row h3 { margin: 0 0 .26rem; color: var(--text); font-size: .87rem; font-weight: 500; }
     .setting-row p { color: var(--sub); font-size: .78rem; }
@@ -271,6 +320,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .setting-choices button { flex: 1; min-height: 2.15rem; padding: .3rem .5rem; background: var(--surface); font-size: .81rem; }
     .setting-choices button:hover:not([aria-pressed="true"]) { color: var(--accent); }
     .setting-choices button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+    .theme-choices { flex-wrap: wrap; }
+    .theme-choices button { flex: 1 1 7rem; }
+    .midi-connection { align-items: center; flex-wrap: wrap; }
+    .midi-connection button { flex: 0 0 auto; }
+    .midi-connection span { color: var(--sub); font-size: .76rem; }
     .volume-slider { flex: 1; min-width: 3rem; accent-color: var(--accent); }
     .volume-value { min-width: 3rem; color: var(--sub); text-align: right; font-size: .8rem; }
     .footer { display: grid; gap: .8rem; color: var(--sub); font-size: .74rem; }
@@ -317,6 +371,43 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .length-list { width: 100%; margin: 0; padding: .12rem 0 0; border: 0; border-top: .14rem solid var(--bg); }
     }
     @media (max-width: 370px) { .topbar { gap: .5rem; } }
+    @media (orientation: landscape) and (max-height: 540px) and (min-width: 600px) {
+      .app { width: calc(100% - 1.5rem); padding-block: .45rem; row-gap: .3rem; }
+      .app:has(.practice:not([hidden])) { grid-template: 'header toolbar' auto 'config config' auto 'drill drill' 1fr 'footer footer' auto / auto minmax(0, 1fr); align-items: start; column-gap: .5rem; }
+      .app:has(.practice:not([hidden])) main, .practice:not([hidden]) { display: contents; }
+      .topbar { gap: .33rem; }
+      .app:has(.practice:not([hidden])) .topbar { grid-area: header; }
+      .wordmark { font-size: 1.03rem; gap: .2rem; }
+      .wordmark .icon { font-size: 1.27rem; }
+      .topnav { gap: 0; }
+      .topnav .icon-button { min-height: 1.8rem; min-width: 1.65rem; font-size: .92rem; }
+      .toolbar { grid-area: toolbar; justify-self: center; padding: .17rem .3rem; font-size: .7rem; }
+      .toolbar button { min-height: 1.62rem; padding-inline: .27rem; }
+      .toolbar .icon { display: none; }
+      .mode-list, .length-list { flex-wrap: nowrap; }
+      .length-list { padding-left: .32rem; margin-left: .24rem; }
+      .configuration { grid-area: config; min-height: 1.55rem; }
+      .configuration .option-trigger { padding-block: .2rem; }
+      .drill, .results { grid-area: drill; }
+      .drill { grid-template-areas: 'prompt' 'answers' 'actions' 'piano'; }
+      .prompt { gap: .3rem; }
+      .prompt h2 { font-size: .82rem; }
+      .play-button { min-height: 1.95rem; padding: .25rem .68rem; font-size: .88rem; }
+      .answer-area { margin-top: .4rem; }
+      .segments { margin: .13rem 0 .3rem; }
+      .answer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .answer { min-height: 1.8rem; font-size: .8rem; }
+      .question-response { min-height: 1.65rem; padding-left: 4rem; }
+      .actions button { padding-block: .2rem; }
+      .piano-wrap { margin-top: .1rem; }
+      .piano { height: clamp(2.5rem, 14vh, 4.25rem); }
+      .piano-key { padding-bottom: .14rem; }
+      .piano-control, .piano-control .icon-button { min-height: 1.4rem; }
+      .tools { grid-area: actions; justify-self: start; align-self: center; z-index: 1; gap: .3rem; margin-top: 0; }
+      .tools button { min-height: 1.65rem; }
+      .app:has(.practice:not([hidden])) .footer { grid-area: footer; }
+      .keytips { display: none; }
+    }
     @media (prefers-reduced-motion: reduce) { .play-button .icon { animation: none !important; } }
   </style>
 </head>
@@ -334,6 +425,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <symbol id="icon-restart" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 1-3-5.9L20 8m0-5v5h-5"/></symbol>
     <symbol id="icon-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
     <symbol id="icon-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5"/></symbol>
     <symbol id="icon-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2.1 2.1 0 0 0 1-4c-.6-.4-.5-1.3.4-1.3H17a4 4 0 0 0 4-4c0-4.8-4.2-8.7-9-8.7Z"/><path d="M7 12h.1M9 7.5h.1m4.4-1h.1m4 3h.1" stroke-width="2.4"/></symbol>
     <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></symbol>
@@ -413,7 +506,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       <section class="stats" id="progress-view" aria-labelledby="progress-title" hidden>
         <h1 id="progress-title">stats</h1>
-        <p class="page-intro">First-try accuracy across your drills.</p>
+        <section class="stats-chart" aria-labelledby="accuracy-title">
+          <div class="chart-heading"><h2 id="accuracy-title">round accuracy</h2><button type="button" class="option-trigger" id="stats-filter" aria-haspopup="menu" aria-expanded="false" aria-label="Chart skill: all skills"><span>all skills</span><svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg></button></div>
+          <div class="chart-legend" id="accuracy-legend"><span>first try</span><span>running average</span></div>
+          <p class="empty-progress chart-empty" id="accuracy-empty">Complete a 10- or 20-prompt round to start this graph.</p>
+          <div class="chart" id="accuracy-chart"></div><p class="chart-detail" id="accuracy-detail" hidden></p>
+        </section>
+        <section class="stats-chart" aria-labelledby="activity-title">
+          <div class="chart-heading"><h2 id="activity-title">practice activity</h2><span class="chart-detail">last 30 days</span></div>
+          <div class="chart" id="activity-chart"></div><p class="chart-detail" id="activity-detail"></p>
+        </section>
         <div class="progress-grid">
           <section><h2>by skill</h2><div class="table-wrap"><table><thead><tr><th scope="col">skill</th><th scope="col">prompts</th><th scope="col">accuracy</th><th scope="col">best streak</th></tr></thead><tbody id="skill-stats"></tbody></table></div></section>
           <section><h2>recent rounds</h2><p class="empty-progress" id="empty-rounds">Finish a 10- or 20-prompt round to see it here.</p><div class="table-wrap" id="round-history" hidden><table><thead><tr><th scope="col">date</th><th scope="col">skill</th><th scope="col">first try</th></tr></thead><tbody id="recent-rounds"></tbody></table></div></section>
@@ -670,7 +772,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       marker.stop(end);
     }
 
-    async preview(note, sound) {
+    async preview(note, sound, velocity = 1) {
       const request = this.request;
       const audio = await this.prepare();
       if (request !== this.request) return;
@@ -679,7 +781,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         this.previewBus = audio.createGain();
         this.previewBus.connect(this.master);
       }
-      this.playNote(note, audio.currentTime + .012, .38, .18, sound.instrument, this.previewBus);
+      this.playNote(note, audio.currentTime + .012, .38, .18 * (.4 + .6 * velocity), sound.instrument, this.previewBus);
     }
 
     playNote(note, time, duration, gain, instrument, bus) {
@@ -728,9 +830,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   // Versioned browser storage. The app still runs if storage is blocked.
   const storageKey = 'monkeyhear.v1';
   const defaults = (defs) => Object.fromEntries(defs.map(({ id, choices }) => [id, choices[0].id]));
-  const defaultSound = { volume: 65, instrument: 'piano', autoplay: true };
+  const defaultSound = { volume: 65, instrument: 'piano', autoplay: true, midiPreview: true };
   const defaultPiano = { visible: true, labels: true, octave: 3 };
-  const themes = [option('serika-dark', 'serika dark'), option('serika-light', 'serika light'), option('nord', 'nord')];
+  const themes = [option('serika-dark', 'serika dark'), option('serika-light', 'serika light'), option('nord', 'nord'),
+    option('carbon', 'carbon'), option('dracula', 'dracula'), option('gruvbox-dark', 'gruvbox dark'), option('rose-pine-dawn', 'rosé pine dawn')];
+  const historyLimit = 500;
   let canSave = true;
 
   function loadProgress() {
@@ -760,6 +864,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (Number.isInteger(saved.sound?.volume) && saved.sound.volume >= 0 && saved.sound.volume <= 100) sound.volume = saved.sound.volume;
     if (['piano', 'sine'].includes(saved.sound?.instrument)) sound.instrument = saved.sound.instrument;
     if (typeof saved.sound?.autoplay === 'boolean') sound.autoplay = saved.sound.autoplay;
+    if (typeof saved.sound?.midiPreview === 'boolean') sound.midiPreview = saved.sound.midiPreview;
     const piano = { ...defaultPiano };
     if (typeof saved.piano?.visible === 'boolean') piano.visible = saved.piano.visible;
     if (typeof saved.piano?.labels === 'boolean') piano.labels = saved.piano.labels;
@@ -768,8 +873,39 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const history = Array.isArray(saved.history) ? saved.history.filter((entry) =>
       entry && Object.hasOwn(modes, entry.mode) && [10, 20].includes(entry.total) &&
       Number.isInteger(entry.correct) && entry.correct >= 0 && entry.correct <= entry.total &&
-      Number.isFinite(Date.parse(entry.date))).slice(0, 14) : [];
-    return { mode: selectedMode, configurations, sound, piano, theme, stats, history };
+      typeof entry.date === 'string' && Number.isFinite(Date.parse(entry.date))).slice(0, historyLimit) : [];
+    const activity = {};
+    if (saved.activity && typeof saved.activity === 'object') {
+      const cutoff = dateKey(daysAgo(119));
+      for (const [day, totals] of Object.entries(saved.activity)) {
+        if (day >= cutoff && /^\d{4}-\d\d-\d\d$/.test(day) && totals && typeof totals === 'object') {
+          activity[day] = Object.fromEntries(Object.keys(modes).map((mode) => [mode, safeCount(totals[mode])]));
+        }
+      }
+    } else {
+      const cutoff = dateKey(daysAgo(119));
+      for (const entry of history) {
+        const date = new Date(entry.date);
+        if (dateKey(date) >= cutoff) recordActivity(activity, entry.mode, entry.total, date);
+      }
+    }
+    return { mode: selectedMode, configurations, sound, piano, theme, stats, history, activity, midiEnabled: saved.midiEnabled === true };
+  }
+
+  function dateKey(date) {
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${date.getFullYear()}-${month}-${day}`;
+  }
+
+  function daysAgo(days, now = new Date()) {
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate() - days, 12);
+  }
+
+  function recordActivity(activity, mode, count, date = new Date()) {
+    const day = dateKey(date);
+    const totals = activity[day] ||= {};
+    totals[mode] = safeCount(totals[mode]) + count;
   }
 
   function safeCount(value) {
@@ -870,9 +1006,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     stats.total += 1;
     stats.correct += Number(result === 'right');
     stats.best = Math.max(stats.best, round.best);
+    recordActivity(saved.activity, saved.mode, 1);
     if (round.limit && round.total === round.limit) {
       saved.history.unshift({ mode: saved.mode, date: new Date().toISOString(), correct: round.first, total: round.total });
-      saved.history = saved.history.slice(0, 14);
+      saved.history.length = Math.min(saved.history.length, historyLimit);
     }
     persist();
     renderQuestion();
@@ -906,6 +1043,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   function setScreen(next) {
     if (next === screen) return;
+    closeOptionMenu();
     player.stop();
     question.playback = '';
     screen = next;
@@ -954,12 +1092,81 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     for (const button of byId('round-length').querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.length === config().length));
     }
-    for (const select of byId('configuration').querySelectorAll('select')) select.value = config()[select.name];
+    for (const { id, label, choices } of currentMode().settings) {
+      const trigger = byId(`drill-${id}`);
+      const selected = choices.find(({ id: value }) => value === config()[id]);
+      trigger.textContent = selected.label;
+      trigger.setAttribute('aria-label', `${label}: ${selected.label}`);
+    }
+  }
+
+  let optionMenu = null;
+
+  function closeOptionMenu(restoreFocus = false) {
+    if (!optionMenu) return;
+    const { anchor, menu } = optionMenu;
+    optionMenu = null;
+    anchor.setAttribute('aria-expanded', 'false');
+    menu.remove();
+    if (restoreFocus) anchor.focus({ preventScroll: true });
+  }
+
+  function openOptionMenu(anchor, choices, current, apply) {
+    const sameAnchor = optionMenu?.anchor === anchor;
+    closeOptionMenu();
+    if (sameAnchor) return;
+    const menu = document.createElement('div');
+    menu.className = 'option-menu';
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-labelledby', anchor.id);
+    const buttons = choices.map(({ id, label }) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.tabIndex = -1;
+      button.setAttribute('role', 'menuitemradio');
+      button.setAttribute('aria-checked', String(id === current));
+      button.append(icon('check'), label);
+      button.addEventListener('click', () => {
+        apply(id);
+        for (const peer of buttons) peer.setAttribute('aria-checked', String(peer === button));
+        button.focus({ preventScroll: true });
+      });
+      menu.append(button);
+      return button;
+    });
+    optionMenu = { anchor, menu };
+    anchor.setAttribute('aria-expanded', 'true');
+    document.body.append(menu);
+
+    const bounds = anchor.getBoundingClientRect();
+    const below = innerHeight - bounds.bottom - 12;
+    const above = bounds.top - 12;
+    const opensAbove = menu.offsetHeight > below && above > below;
+    menu.style.maxHeight = `min(20rem, ${Math.max(40, opensAbove ? above : below)}px)`;
+    menu.style.left = `${Math.max(8, Math.min(bounds.left, document.documentElement.clientWidth - menu.offsetWidth - 8))}px`;
+    menu.style.top = `${opensAbove ? bounds.top - menu.offsetHeight - 4 : bounds.bottom + 4}px`;
+    (buttons.find((button) => button.getAttribute('aria-checked') === 'true') || buttons[0]).focus();
+
+    menu.addEventListener('keydown', (event) => {
+      const position = buttons.indexOf(document.activeElement);
+      if (position >= 0 && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        buttons[position].click();
+        return;
+      }
+      const offset = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
+      if (offset || ['Home', 'End'].includes(event.key)) {
+        event.preventDefault();
+        const next = offset ? (position + offset + buttons.length) % buttons.length : event.key === 'Home' ? 0 : buttons.length - 1;
+        buttons[next].focus();
+      }
+    });
   }
 
   // Rendering keeps answer and configuration controls in place during playback.
   function renderMode() {
     const mode = currentMode();
+    closeOptionMenu();
     placeText('mode-title', mode.name);
     placeText('answer-title', mode.question);
     for (const button of byId('modes').querySelectorAll('button')) {
@@ -968,15 +1175,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const configuration = byId('configuration');
     configuration.replaceChildren();
     for (const { id, label, choices } of mode.settings) {
-      const field = document.createElement('label');
-      const hiddenLabel = document.createElement('span');
-      hiddenLabel.className = 'visually-hidden';
-      hiddenLabel.textContent = label;
-      const select = document.createElement('select');
-      select.name = id;
-      select.title = label;
-      for (const choice of choices) select.add(new Option(choice.label, choice.id));
-      field.append(hiddenLabel, select);
+      const field = document.createElement('span');
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'option-trigger';
+      trigger.id = `drill-${id}`;
+      trigger.title = label;
+      trigger.setAttribute('aria-haspopup', 'menu');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.addEventListener('click', () => openOptionMenu(trigger, choices, config()[id], (value) => setDrillOption(id, value)));
+      trigger.addEventListener('keydown', (event) => {
+        if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+        event.preventDefault();
+        trigger.click();
+      });
+      field.append(trigger);
       configuration.append(field);
     }
     syncDrillOptions();
@@ -1072,17 +1285,138 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return row;
   }
 
+  const statsSkills = [option('all', 'all skills'), ...Object.entries(modes).map(([id, mode]) => option(id, mode.name))];
+  const shortDate = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
+  const fullDate = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  let statsSkill = 'all';
+
+  function svgNode(name, attributes, content = '') {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', name);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    if (content) node.textContent = content;
+    return node;
+  }
+
+  function drawChart({ container, detail, label, data, max, suffix = '', bars = false }) {
+    const width = container.clientWidth;
+    if (width < 90) return;
+    const height = bars ? 127 : 215;
+    const left = suffix ? 43 : 33;
+    const plot = width - left - 13;
+    const bottom = height - 24;
+    const top = 14;
+    const divisions = Math.max(1, data.length - 1);
+    const barWidth = plot / data.length;
+    const x = (index) => left + (bars ? (index + .5) * barWidth : data.length === 1 ? plot / 2 : index * plot / divisions);
+    const y = (value) => bottom - (bottom - top) * value / max;
+    const chart = svgNode('svg', { viewBox: `0 0 ${width} ${height}`, role: 'group',
+      'aria-label': `${label}. Use left and right arrow keys to inspect values.`, tabindex: '0' });
+
+    const steps = bars ? 2 : 4;
+    for (let tick = 0; tick <= steps; tick += 1) {
+      const value = max * tick / steps;
+      chart.append(svgNode('line', { x1: left, x2: width - 13, y1: y(value), y2: y(value), class: 'chart-grid' }),
+        svgNode('text', { x: left - 8, y: y(value) + 4, 'text-anchor': 'end' }, `${value}${suffix}`));
+    }
+    const labelCount = Math.min(data.length, width < 480 ? 3 : 5);
+    for (let tick = 0; tick < labelCount; tick += 1) {
+      const index = Math.round(tick * (data.length - 1) / Math.max(1, labelCount - 1));
+      const alignment = index === 0 && labelCount > 1 ? 'start' : index === data.length - 1 && labelCount > 1 ? 'end' : 'middle';
+      chart.append(svgNode('text', { x: x(index), y: height - 6, 'text-anchor': alignment }, shortDate.format(data[index].date)));
+    }
+
+    const guides = svgNode('line', { y1: top, y2: bottom, class: 'chart-guide' });
+    chart.append(guides);
+    if (bars) {
+      const thickness = Math.min(barWidth * .66, 12);
+      data.forEach(({ value }, index) => {
+        if (value) chart.append(svgNode('rect', { x: x(index) - thickness / 2, y: y(value), width: thickness,
+          height: bottom - y(value), rx: 1.5, class: 'chart-bar' }));
+      });
+    } else {
+      for (const [series, style] of [['average', 'chart-average'], ['value', 'chart-round']]) {
+        const points = data.map((point, index) => `${x(index)},${y(point[series])}`).join(' ');
+        chart.append(svgNode('polyline', { points, class: style }));
+      }
+      data.forEach(({ value }, index) => chart.append(svgNode('circle', { cx: x(index), cy: y(value), r: 2.7, class: 'chart-dot' })));
+    }
+    const marker = svgNode('circle', { r: bars ? 3 : 4.2, class: 'chart-dot' });
+    chart.append(marker);
+
+    let selected = data.length - 1;
+    const inspect = (index) => {
+      selected = Math.max(0, Math.min(data.length - 1, index));
+      const point = data[selected];
+      const position = x(selected);
+      guides.setAttribute('x1', position);
+      guides.setAttribute('x2', position);
+      marker.setAttribute('cx', position);
+      marker.setAttribute('cy', y(point.value));
+      detail.textContent = `${fullDate.format(point.date)} · ${point.description}`;
+      chart.setAttribute('aria-label', `${label}. ${detail.textContent}. Use left and right arrow keys to inspect values.`);
+    };
+    const inspectPointer = (event) => {
+      const box = chart.getBoundingClientRect();
+      const relative = ((event.clientX - box.left) * width / box.width - left) / plot;
+      const index = bars ? Math.floor(relative * data.length) : Math.round(relative * divisions);
+      inspect(index);
+    };
+    chart.addEventListener('pointermove', (event) => { if (event.pointerType === 'mouse') inspectPointer(event); });
+    chart.addEventListener('click', inspectPointer);
+    chart.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      if (event.key === 'Home') inspect(0);
+      else if (event.key === 'End') inspect(data.length - 1);
+      else inspect(selected + (event.key === 'ArrowLeft' ? -1 : 1));
+    });
+    container.replaceChildren(chart);
+    inspect(selected);
+  }
+
+  function renderCharts() {
+    const applies = (mode) => statsSkill === 'all' || mode === statsSkill;
+    const rounds = saved.history.filter(({ mode }) => applies(mode)).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+    let correctSum = 0;
+    let promptSum = 0;
+    const data = rounds.map(({ date, mode, correct, total }) => {
+      correctSum += correct;
+      promptSum += total;
+      const value = 100 * correct / total;
+      const average = 100 * correctSum / promptSum;
+      return { date: new Date(date), value, average,
+        description: `${modes[mode].name} · ${Math.round(value)}% first try · ${Math.round(average)}% average` };
+    }).slice(-50);
+    byId('accuracy-empty').hidden = data.length > 0;
+    byId('accuracy-legend').hidden = data.length === 0;
+    byId('accuracy-detail').hidden = data.length === 0;
+    if (data.length) drawChart({ container: byId('accuracy-chart'), detail: byId('accuracy-detail'), label: 'Round accuracy', data, max: 100, suffix: '%' });
+    else byId('accuracy-chart').replaceChildren();
+
+    const now = new Date();
+    const activity = range(30).map((index) => {
+      const date = daysAgo(29 - index, now);
+      const value = Object.entries(saved.activity[dateKey(date)] || {}).reduce((sum, [mode, count]) =>
+        applies(mode) ? sum + count : sum, 0);
+      return { date, value, description: `${value} ${value === 1 ? 'prompt' : 'prompts'}` };
+    });
+    const peak = Math.max(2, ...activity.map(({ value }) => value));
+    const interval = 10 ** Math.floor(Math.log10(peak));
+    const max = 2 * interval * Math.ceil(peak / (2 * interval));
+    drawChart({ container: byId('activity-chart'), detail: byId('activity-detail'), label: 'Practice activity', data: activity, max, bars: true });
+  }
+
   function renderProgress() {
     byId('skill-stats').replaceChildren(...Object.entries(modes).map(([id, mode]) => {
       const { total, correct, best } = saved.stats[id];
       return tableRow([mode.name, total, percent(correct, total), best]);
     }));
-    const dates = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-    byId('recent-rounds').replaceChildren(...saved.history.map(({ date, mode, correct, total }) =>
-      tableRow([dates.format(new Date(date)), modes[mode].name, `${correct}/${total}`])));
+    byId('recent-rounds').replaceChildren(...saved.history.slice(0, 14).map(({ date, mode, correct, total }) =>
+      tableRow([fullDate.format(new Date(date)), modes[mode].name, `${correct}/${total}`])));
     byId('empty-rounds').hidden = saved.history.length > 0;
     byId('round-history').hidden = saved.history.length === 0;
     placeText('storage-note', canSave ? 'Progress is stored in this browser.' : 'Browser storage is unavailable. Progress lasts until this page closes.');
+    renderCharts();
   }
 
   // The virtual piano plays reference pitches. Notes drills also accept pitch classes from its keys.
@@ -1090,6 +1424,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const isBlackKey = (note) => accidentals.includes(note % 12);
   const piano = byId('piano');
   const pianoFlashes = new WeakMap();
+  const midiPorts = new Map();
+
+  function canUsePitch(pitch) {
+    if (question.playback) return false;
+    if (saved.mode !== 'notes' || !question.heard || question.grade) return true;
+    return !question.wrong.has(pitch) && question.choices.some(({ id }) => id === pitch);
+  }
 
   function renderPiano() {
     const low = (saved.piano.octave + 1) * 12;
@@ -1125,32 +1466,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     wrap.dataset.labels = String(saved.piano.labels);
     byId('toggle-piano').setAttribute('aria-pressed', String(saved.piano.visible));
     const noteDrill = saved.mode === 'notes';
-    const waitingForNote = noteDrill && question.heard && !question.grade;
-    const choices = new Set(question.choices.map(({ id }) => id));
+    const held = new Set();
+    for (const { notes } of midiPorts.values()) for (const note of notes) held.add(note % 128);
+    piano.dataset.muted = String(Boolean(question.playback));
     for (const key of piano.children) {
-      const pitch = Number(key.dataset.note) % 12;
-      key.setAttribute('aria-disabled', String(Boolean(question.playback) || (waitingForNote && (!choices.has(pitch) || question.wrong.has(pitch)))));
+      const note = Number(key.dataset.note);
+      const pitch = note % 12;
+      key.setAttribute('aria-disabled', String(!canUsePitch(pitch)));
+      key.dataset.held = String(!question.playback && held.has(note));
       key.dataset.result = !noteDrill ? '' : question.grade && pitch === question.answer.id ? 'right' : question.wrong.has(pitch) ? 'wrong' : '';
     }
   }
 
   function pressPiano(key) {
     if (key.getAttribute('aria-disabled') === 'true') return;
-    const active = question;
     const note = Number(key.dataset.note);
-    if (active.audioError) {
-      active.audioError = false;
-      renderQuestion();
-    }
     clearTimeout(pianoFlashes.get(key));
     key.dataset.played = 'true';
     pianoFlashes.set(key, setTimeout(() => { key.dataset.played = 'false'; }, 190));
-    void player.preview(note, saved.sound).catch(() => {
+    usePitch(note, true);
+  }
+
+  function usePitch(note, audible, velocity = 1) {
+    const pitch = note % 12;
+    if (screen !== 'practice' || round.finished || !canUsePitch(pitch)) return;
+    const active = question;
+    if (active.audioError && audible) {
+      active.audioError = false;
+      renderQuestion();
+    }
+    if (audible) void player.preview(note, saved.sound, velocity).catch(() => {
       if (screen !== 'practice' || active !== question) return;
       active.audioError = true;
       renderQuestion();
     });
-    if (saved.mode === 'notes') answer(note % 12);
+    if (saved.mode === 'notes') answer(pitch);
   }
 
   function shiftPiano(offset) {
@@ -1161,10 +1511,114 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     renderPiano();
   }
 
+  // Web MIDI input is opt-in. Each port and channel has its own pressed-note state.
+  let midiAccess = null;
+  let midiPending = false;
+  let midiFeedback = '';
+
+  function midiMessage(port, { data }) {
+    if (!data || data.length < 3) return;
+    const [status, pitch, velocity] = data;
+    const channel = status & 15;
+    const kind = status & 0xf0;
+    if (pitch > 127 || velocity > 127) return;
+    const address = 128 * channel + pitch;
+    if (kind === 0x90 && velocity > 0) {
+      port.notes.add(address);
+      usePitch(pitch, saved.sound.midiPreview, velocity / 127);
+    } else if (kind === 0x80 || kind === 0x90) {
+      port.notes.delete(address);
+    } else if (kind === 0xb0 && (pitch === 120 || pitch === 123)) {
+      for (const held of port.notes) if (Math.floor(held / 128) === channel) port.notes.delete(held);
+    } else return;
+    syncPianoState();
+  }
+
+  function syncMidiInputs() {
+    if (!midiAccess) return;
+    const connected = new Map([...midiAccess.inputs.values()].filter((port) => port.state === 'connected').map((port) => [port.id, port]));
+    for (const [id, { input, listener }] of midiPorts) {
+      if (connected.get(id) === input) continue;
+      input.removeEventListener('midimessage', listener);
+      midiPorts.delete(id);
+    }
+    for (const [id, input] of connected) {
+      if (midiPorts.has(id)) continue;
+      const port = { input, notes: new Set(), failed: false, listener: (event) => midiMessage(port, event) };
+      midiPorts.set(id, port);
+      input.addEventListener('midimessage', port.listener);
+      input.open().catch(() => {
+        if (midiPorts.get(id) !== port) return;
+        port.failed = true;
+        syncMidiStatus();
+      });
+    }
+    if (question) syncPianoState();
+    syncMidiStatus();
+  }
+
+  function syncMidiStatus() {
+    const button = byId('midi-connect');
+    if (!button) return;
+    button.disabled = midiPending || !navigator.requestMIDIAccess || !window.isSecureContext;
+    button.textContent = midiAccess ? 'disconnect MIDI' : 'connect MIDI';
+    let status = 'Connect a keyboard to get started.';
+    if (!navigator.requestMIDIAccess || !window.isSecureContext) status = 'MIDI needs a browser with Web MIDI support and a secure connection.';
+    else if (midiPending) status = 'Waiting for MIDI permission…';
+    else if (midiFeedback) status = midiFeedback;
+    else if (midiAccess) {
+      const ports = [...midiPorts.values()];
+      const names = ports.filter(({ failed }) => !failed).map(({ input }) => input.name || 'MIDI input');
+      const failed = ports.filter((port) => port.failed).length;
+      if (names.length) status = `Connected · ${names.join(', ')}${failed ? ` · ${failed} could not open` : ''}`;
+      else status = failed ? 'Could not open the MIDI keyboard. Reconnect it to try again.' : 'MIDI ready · no keyboard detected';
+    }
+    if (byId('midi-status').textContent !== status) placeText('midi-status', status);
+  }
+
+  async function connectMidi(fromClick = false) {
+    if (midiPending || midiAccess || !navigator.requestMIDIAccess || !window.isSecureContext) return;
+    midiPending = true;
+    midiFeedback = '';
+    syncMidiStatus();
+    // Unlock browser audio in the same user gesture as the permission request.
+    if (fromClick) void player.prepare().catch(() => {});
+    try {
+      midiAccess = await navigator.requestMIDIAccess();
+      midiAccess.addEventListener('statechange', syncMidiInputs);
+      saved.midiEnabled = true;
+      persist();
+      syncMidiInputs();
+    } catch (error) {
+      midiFeedback = ['NotAllowedError', 'SecurityError'].includes(error.name)
+        ? 'MIDI permission was denied. Allow it in your browser’s site settings to try again.'
+        : 'MIDI could not start. Reconnect your keyboard and try again.';
+    } finally {
+      midiPending = false;
+      syncMidiStatus();
+    }
+  }
+
+  function disconnectMidi() {
+    midiAccess.removeEventListener('statechange', syncMidiInputs);
+    midiAccess = null;
+    midiFeedback = '';
+    for (const { input, listener } of midiPorts.values()) {
+      input.removeEventListener('midimessage', listener);
+      void input.close().catch(() => {});
+    }
+    midiPorts.clear();
+    saved.midiEnabled = false;
+    persist();
+    syncPianoState();
+    syncMidiStatus();
+  }
+
   // Shared preference definitions keep the Settings page and command line in sync.
   const offOn = [option(false, 'off'), option(true, 'on')];
   const preferences = [
     { id: 'input', icon: 'keys', rows: [
+      { key: 'midi', label: 'MIDI keyboard', description: 'Allow MIDI input, then use your keyboard to play notes or answer in Notes drills.', connect: true },
       { key: 'piano.visible', label: 'on-screen keyboard', description: 'Show a playable piano below the exercise. In Notes, its keys can also submit an answer.', choices: offOn },
       { key: 'piano.labels', label: 'key labels', description: 'Show note names on the piano keys.', choices: offOn },
     ] },
@@ -1172,6 +1626,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       { key: 'sound.instrument', label: 'instrument', description: 'Tone used for prompts, resolutions and the on-screen piano.', choices: [option('piano', 'piano'), option('sine', 'pure tone')] },
       { key: 'sound.volume', label: 'volume', description: 'Volume of all sounds.', slider: true },
       { key: 'sound.autoplay', label: 'autoplay', description: 'Play the new prompt when you advance to the next question.', choices: offOn },
+      { key: 'sound.midiPreview', label: 'sound for MIDI notes', description: 'Play MIDI input through the browser. Turn this off if your keyboard makes its own sound.', choices: offOn },
     ] },
     { id: 'theme', icon: 'palette', rows: [
       { key: 'theme', label: 'color theme', description: 'Palette used across the practice and settings pages.', choices: themes },
@@ -1213,13 +1668,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function buildSettings() {
     const groups = byId('settings-groups');
     for (const { id, icon: glyph, rows } of preferences) {
-      const section = document.createElement('section');
+      const section = document.createElement('details');
       section.className = 'settings-group';
       section.id = `settings-${id}`;
-      const heading = document.createElement('h2');
-      heading.append(icon(glyph), id);
+      section.open = true;
+      const heading = document.createElement('summary');
+      const chevron = icon('down');
+      chevron.classList.add('disclosure');
+      heading.append(icon(glyph), id, chevron);
+      heading.addEventListener('click', (event) => {
+        event.preventDefault();
+        section.open = !section.open;
+        if (section.open) foldedSettings.delete(id);
+        else foldedSettings.add(id);
+      });
       section.append(heading);
-      for (const { key, label, description, choices, slider } of rows) {
+      for (const { key, label, description, choices, slider, connect } of rows) {
         const row = document.createElement('div');
         row.className = 'setting-row';
         row.dataset.query = `${id} ${label} ${description} ${choices?.map((choice) => choice.label).join(' ') || ''}`.toLowerCase();
@@ -1232,7 +1696,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         labelBlock.append(title, detail);
         const control = document.createElement('div');
         control.className = 'setting-choices';
-        if (slider) {
+        if (connect) {
+          control.classList.add('midi-connection');
+          const connectButton = document.createElement('button');
+          connectButton.id = 'midi-connect';
+          connectButton.type = 'button';
+          connectButton.addEventListener('click', () => { if (midiAccess) disconnectMidi(); else void connectMidi(true); });
+          const status = document.createElement('span');
+          status.id = 'midi-status';
+          status.setAttribute('role', 'status');
+          control.append(connectButton, status);
+        } else if (slider) {
           const input = document.createElement('input');
           input.type = 'range';
           input.id = 'volume';
@@ -1248,6 +1722,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           output.className = 'volume-value';
           control.append(input, output);
         } else {
+          if (key === 'theme') control.classList.add('theme-choices');
           control.setAttribute('role', 'group');
           control.setAttribute('aria-labelledby', title.id);
           for (const { id: value, label: name } of choices) {
@@ -1266,6 +1741,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       groups.append(section);
     }
     syncSettings();
+    syncMidiStatus();
   }
 
   function syncSettings() {
@@ -1276,8 +1752,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     placeText('volume-display', `${saved.sound.volume}%`);
   }
 
-  const searchWords = (text) => text.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const containsWords = (text, words) => words.every((word) => text.includes(word));
+  const searchText = (text) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  const searchWords = (text) => searchText(text).trim().split(/\s+/).filter(Boolean);
+  const containsWords = (text, words) => {
+    const normalized = searchText(text);
+    return words.every((word) => normalized.includes(word));
+  };
+  const foldedSettings = new Set();
 
   function renderSettings() {
     const words = searchWords(byId('settings-search').value);
@@ -1285,6 +1766,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     for (const group of byId('settings-groups').children) {
       for (const row of group.querySelectorAll('.setting-row')) row.hidden = !containsWords(row.dataset.query, words);
       group.hidden = !group.querySelector('.setting-row:not([hidden])');
+      group.open = words.length > 0 || !foldedSettings.has(group.id.slice('settings-'.length));
       matched ||= !group.hidden;
     }
     byId('settings-empty').hidden = matched;
@@ -1309,6 +1791,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       { label: 'restart round', run: () => { navigate('practice'); restartRound(true); } },
       { label: `${saved.piano.visible ? 'hide' : 'show'} on-screen keyboard`, run: () => setPreference('piano.visible', !saved.piano.visible) },
       { label: 'sound settings', run: () => openSettingGroup('sound') },
+      { label: 'MIDI keyboard settings', run: () => openSettingGroup('input') },
       ...Object.entries(modes).map(([id, mode]) => ({
         label: `practice: ${mode.name.toLowerCase()}`, hint: id === saved.mode ? 'active' : '',
         search: mode.description, run: () => { setMode(id); navigate('practice'); },
@@ -1337,6 +1820,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function openSettingGroup(id) {
     navigate('settings');
     byId('settings-search').value = '';
+    foldedSettings.delete(id);
     renderSettings();
     byId(`settings-${id}`).scrollIntoView({ block: 'start' });
   }
@@ -1352,7 +1836,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   function renderCommands() {
     const terms = searchWords(commandInput.value);
-    visibleCommands = listCommands().filter(({ label, search = '' }) => containsWords(`${label} ${search}`.toLowerCase(), terms));
+    visibleCommands = listCommands().filter(({ label, search = '' }) => containsWords(`${label} ${search}`, terms));
     commandResults.replaceChildren(...visibleCommands.map(({ label, hint }, index) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -1400,7 +1884,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const button = event.target.closest('[data-length]');
     if (button) setDrillOption('length', button.dataset.length);
   });
-  byId('configuration').addEventListener('change', ({ target }) => setDrillOption(target.name, target.value));
+  const statsFilter = byId('stats-filter');
+  statsFilter.addEventListener('click', () => openOptionMenu(statsFilter, statsSkills, statsSkill, (value) => {
+    statsSkill = value;
+    const label = statsSkills.find(({ id }) => id === value).label;
+    statsFilter.querySelector('span').textContent = label;
+    statsFilter.setAttribute('aria-label', `Chart skill: ${label}`);
+    renderCharts();
+  }));
+  document.addEventListener('pointerdown', (event) => {
+    if (optionMenu && !optionMenu.menu.contains(event.target) && !optionMenu.anchor.contains(event.target)) closeOptionMenu();
+  });
+  window.addEventListener('scroll', () => closeOptionMenu(), { passive: true });
+  window.addEventListener('resize', () => {
+    closeOptionMenu();
+    if (screen === 'progress') renderCharts();
+  });
   byId('answers').addEventListener('click', (event) => {
     const button = event.target.closest('[data-answer]');
     if (button) answer(Number(button.dataset.answer));
@@ -1469,8 +1968,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const typing = event.target.closest('select, input, textarea, [contenteditable]');
     const commandShortcut = (event.ctrlKey || event.metaKey) && event.shiftKey && event.code === 'KeyP';
     if (commandDialog.open) return;
+    if (optionMenu && !commandShortcut) {
+      if (event.key === 'Escape') { event.preventDefault(); closeOptionMenu(true); }
+      else if (event.key === 'Tab') closeOptionMenu(true);
+      return;
+    }
     if (!event.repeat && (commandShortcut || (event.key === 'Escape' && !typing))) {
       event.preventDefault();
+      closeOptionMenu(true);
       openCommandLine();
       return;
     }
@@ -1501,6 +2006,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   renderPiano();
   renderMode();
   route();
+  if (saved.midiEnabled && navigator.permissions && navigator.requestMIDIAccess) {
+    navigator.permissions.query({ name: 'midi', sysex: false }).then(({ state }) => {
+      if (state === 'granted') void connectMidi();
+    }).catch(() => {});
+  }
   </script>
 </body>
 </html>
