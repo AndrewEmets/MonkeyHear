@@ -4,7 +4,9 @@
 
 Choose a skill and a compact answer set, hear one prompt, and answer with the keyboard or touch. A wrong answer stays marked so the user can listen again and try another choice. Reveal closes the prompt and displays the right answer. A correct guess, a correct retry, and a reveal each have their own round marker. A round consists of 10 or 20 prompts, or continues until the user restarts or switches skills in Endless mode. Choices are drawn independently so short sets remain unpredictable.
 
-The interface uses muted dark surfaces, monospace control labels, a lime highlight, and one prominent playback control. The waveform marks playback activity and uses the same shape for every answer. The choices move into two columns on narrow screens. The screen reader announces answer feedback, and keyboard shortcuts leave native form controls available.
+The practice page follows the Monkeytype and MonkeyScore layout. The icon navigation sits beside the lowercase wordmark. A compact mode and round-length strip sits above the drill options and the open exercise area. Serika Dark is the default theme. A settings page groups input, sound, and theme, and the command line lets users find actions and preferences from the keyboard. The footer shows shortcuts and opens the theme picker. The answers move into two columns on narrow screens, and screen readers announce answer feedback.
+
+The piano sits below the exercise and spans two octaves on desktop or one on narrow screens. Octave controls shift the range, and the keyboard can be hidden. It plays reference notes in each drill. During an unanswered Notes prompt it also submits a pitch class, and keys outside the active note set are unavailable until the prompt is closed. Prompt and resolution playback temporarily disable the piano so reference tones stay separate from the exercise audio.
 
 ## Exercise rules
 
@@ -20,7 +22,7 @@ Functional prompts use I–IV–V–I in major and i–iv–V–i in minor. The 
 
 ## Implementation
 
-`index.html` includes the markup, styles, drill definitions, Web Audio player, and browser state. The drill definitions build timed note events using MIDI note numbers. The audio player schedules those events on the Web Audio clock and cancels outstanding sounds when the user changes drills or advances. The waveform and answer buttons consume playback state without depending on note content.
+`index.html` includes the markup, styles, font, drill definitions, Web Audio player, and browser state. The drill definitions build timed note events using MIDI note numbers. The audio player schedules those events on the Web Audio clock and cancels outstanding sounds when the user changes drills or advances. The piano uses the same audio engine and a separate output bus so notes can overlap during reference playback.
 
 Progress and settings are stored in a versioned `localStorage` record. Per-skill totals update as each prompt closes. Completed finite rounds also appear in recent history. The current prompt and round are ephemeral. No network calls, accounts, third-party runtime dependencies, or build step are required.
 
